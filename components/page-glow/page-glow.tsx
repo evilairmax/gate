@@ -1,14 +1,15 @@
-import { CSSProperties } from 'react'
 import styles from '../../styles/components/PageGlow.module.css'
 
+export type Section = 'home' | 'about' | 'projects' | 'contact'
+
 type PageGlowProps = {
-    /** Tono claro de la página; el resplandor se desvanece desde él hacia el blanco. */
-    color: string
+    /** Sección de la página: define el color del resplandor, en claro y en oscuro. */
+    section: Section
 }
 
 /** Fondo de toda la página: un resplandor radial suave con el color de la sección. */
-const PageGlow = ({ color }: PageGlowProps) => (
-    <div className={styles.glow} style={{ '--glow': color } as CSSProperties} aria-hidden="true" />
+const PageGlow = ({ section }: PageGlowProps) => (
+    <div className={`${styles.glow} ${styles[section]}`} aria-hidden="true" />
 )
 
 export default PageGlow

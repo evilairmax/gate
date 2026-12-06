@@ -14,7 +14,7 @@ const Home = () => {
   return (
       <>
           <Header title={t('common.header.home')} description={t('common.header.description')} />
-          <PageGlow color="#FFE4EC" />
+          <PageGlow section="home" />
           <div className={styles.intro}>
               <div className={styles.element}>
                   <div className={styles.avatar}>

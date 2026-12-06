@@ -6,6 +6,9 @@
   --blush: #f1e6fd;
   --muted: #5f5a5c;
   --line: #ebe6f1;
+  --surface: #fff;
+  --chip: #f6f3f4;
+  --shadow: rgba(91, 26, 153, .4);
 
   max-width: 1040px;
   margin: 0 auto;
@@ -50,7 +53,7 @@
   margin: 0;
   font-size: 18px;
   line-height: 1.65;
-  color: #2b2628;
+  color: var(--text-2);
 }
 
 /* ---------- Tarjetas ---------- */
@@ -75,7 +78,7 @@
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .25s ease, box-shadow .25s ease;
 }
 
@@ -83,7 +86,7 @@
 .card:focus-visible {
   transform: translateY(-4px);
   border-color: var(--soft);
-  box-shadow: 0 18px 36px -22px rgba(91, 26, 153, .4);
+  box-shadow: 0 18px 36px -22px var(--shadow);
   outline: none;
 }
 
@@ -108,7 +111,7 @@
 
 .card:hover .icon {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .type {
@@ -131,7 +134,7 @@
   margin: 0 0 18px;
   font-size: 15px;
   line-height: 1.6;
-  color: #3a3436;
+  color: var(--text-3);
 }
 
 .chips {
@@ -146,7 +149,7 @@
 .chip {
   padding: 4px 10px;
   border-radius: 8px;
-  background: #f6f3f4;
+  background: var(--chip);
   font-size: 13px;
   font-weight: 500;
 }
@@ -218,4 +221,18 @@
   .grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Modo oscuro: lila luminoso sobre fondo berenjena ---------- */
+
+:global(:root[data-theme='dark']) .page {
+  --accent: #b98aff;
+  --deep: #e2d0ff;
+  --soft: #5a3a8a;
+  --blush: rgba(185, 138, 255, .16);
+  --muted: #a39a9d;
+  --line: #2e1f47;
+  --surface: #1a1029;
+  --chip: #231636;
+  --shadow: rgba(0, 0, 0, .7);
 }

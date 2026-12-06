@@ -1,7 +1,50 @@
+/* Fondo de toda la página: un resplandor radial del color de la sección que se
+   desvanece hacia la base. En modo oscuro la base también se tiñe del color de la
+   sección: vino en Inicio, bosque en Sobre mí, berenjena en Proyectos y ámbar en Contacto. */
 .glow {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 30%, var(--glow), #fff 60%);
+  background: radial-gradient(circle at 50% 30%, var(--glow), var(--base) 60%);
+}
+
+.home {
+  --glow: #FFE4EC;
+  --base: #fff;
+}
+
+.about {
+  --glow: #e3f6e7;
+  --base: #fff;
+}
+
+.projects {
+  --glow: #f1e6fd;
+  --base: #fff;
+}
+
+.contact {
+  --glow: #FFF7CC;
+  --base: #fff;
+}
+
+:global(:root[data-theme='dark']) .home {
+  --glow: #4a1328;
+  --base: #170a10;
+}
+
+:global(:root[data-theme='dark']) .about {
+  --glow: #11401f;
+  --base: #07140c;
+}
+
+:global(:root[data-theme='dark']) .projects {
+  --glow: #341a5c;
+  --base: #10091b;
+}
+
+:global(:root[data-theme='dark']) .contact {
+  --glow: #3f3208;
+  --base: #141005;
 }

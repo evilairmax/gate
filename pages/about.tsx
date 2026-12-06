@@ -23,7 +23,7 @@ const About = () => {
     return (
         <>
             <Header title={t('header.title')} description={t('header.description')} />
-            <PageGlow color="#e3f6e7" />
+            <PageGlow section="about" />
             <div className={styles.page}>
 
                 {/* Presentación */}

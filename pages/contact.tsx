@@ -55,7 +55,7 @@ const Contact = () => {
     return (
         <>
             <Header title={t('header.title')} description={t('header.description')} />
-            <PageGlow color="#FFF7CC" />
+            <PageGlow section="contact" />
             <div className={styles.page}>
                 <header className={styles.intro}>
                     <p className={styles.eyebrow}>{t('eyebrow')}</p>
