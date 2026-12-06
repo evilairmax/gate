@@ -7,6 +7,10 @@
   },
   "home": {
     "meet_your": "Meet your next",
-    "one": "developer"
+    "roles": [
+      "developer",
+      "backend engineer",
+      "problem solver"
+    ]
   }
 }

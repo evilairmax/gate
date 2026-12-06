@@ -1,13 +1,19 @@
 {
   "header": {
     "title": "Rodolfo Thiede B: projects",
-    "description": "Rodolfo Thiede B: creative developer based Santiago, Chile."
+    "description": "Rodolfo Thiede B: side projects and experiments."
   },
-  "gate_desc": "Gate is this entire application, basically.",
-  "shop_desc": "RESTful API that serves content for a e-commerce with basic product CRUD.",
-  "car_desc": "Backend maded for testing purposes that emules a car dealership.",
-  "blog_desc": "RESTful API that centralizes and allows to manage articles in a database.",
-  "pokedex_desc": "Web application that consumes data from an API that contains all the information of all Pokémon.",
-  "calculator_desc": "Calculator that performs basic operations written in pure language.",
-  "cookie_desc": "Extension compatible with modern browsers that allows you to import Cookies."
+  "eyebrow": "Projects",
+  "title": "Experiments and open source",
+  "intro": "Personal projects where I try out new tools, patterns and ideas. All the code is available on GitHub.",
+  "view_code": "View code",
+  "type_api": "API",
+  "type_web": "Web app",
+  "type_extension": "Browser extension",
+  "shop_desc": "REST API for an e-commerce, with a full product CRUD.",
+  "car_desc": "Back-end that models a car dealership and its entities, built to practise NestJS.",
+  "blog_desc": "REST API to manage and centralise articles stored in a database.",
+  "pokedex_desc": "Web app that consumes a public API with the information of every Pokémon.",
+  "calculator_desc": "Calculator for basic operations, written in plain JavaScript with no libraries.",
+  "cookie_desc": "Extension for modern browsers that lets you import cookies."
 }

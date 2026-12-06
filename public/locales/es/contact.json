@@ -3,6 +3,13 @@
     "title": "Rodolfo Thiede B: contacto",
     "description": "Rodolfo Thiede B: desarrollador creativo en Santiago, Chile."
   },
-  "lets_talk": "¡Hablemos!",
-  "contact_text": "si estás interesado/a en trabajar conmigo, puedes escribirme a"
+  "eyebrow": "Contacto",
+  "title": "¿Construimos algo juntos?",
+  "lead": "Si tienes un proyecto, una oportunidad o simplemente quieres conversar de tecnología, escríbeme.",
+  "write_to": "Escríbeme a",
+  "write": "Escribir",
+  "copy": "Copiar",
+  "copied": "¡Copiado!",
+  "location": "Santiago, Chile",
+  "local_time": "son las"
 }

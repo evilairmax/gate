@@ -3,6 +3,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
 import styles from '../styles/Projects.module.css'
 import { useTranslation } from 'next-i18next'
 import Header from '../components/header/header'
+import PageGlow from '../components/page-glow/page-glow'
 import { ProjectsData } from '../interfaces/project'
 
 const Projects = () => {
@@ -10,29 +11,40 @@ const Projects = () => {
     return (
         <>
             <Header title={t('header.title')} description={t('header.description')} />
-            <div className={styles.projectsContainer}>
-                <div className={styles.projectBox}>
-                    <div className={styles.titlePage}>Proyectos</div>
-                    <div className={styles.projects}>
-                        {
-                            ProjectsData.map((project) => (
-                                <div key={project.name} className={styles.project}>
-                                    <div className={styles.projectName}>{project.name}</div>
-                                    <div className={styles.projectIcon}><i className={`fa-solid ${project.icon}`}></i></div>
-                                    <div className={styles.projectDescription}>{t(project.description)}</div>
-                                    <div className={styles.bottom}>
-                                        <div className={styles.projectTech}>
-                                            {
-                                                project.technologies.map((tech) => (<span key={tech}>{tech}</span>))
-                                            }
-                                        </div>
-                                        <div className={styles.projectLink}><a href={project.repoUrl} target="_blank" rel="noreferrer">Repo <i className="fa-solid fa-up-right-from-square"></i></a></div>
-                                    </div>
+            <PageGlow color="#f1e6fd" />
+            <div className={styles.page}>
+                <header className={styles.intro}>
+                    <p className={styles.eyebrow}>{t('eyebrow')}</p>
+                    <h1 className={styles.title}>{t('title')}</h1>
+                    <p className={styles.lead}>{t('intro')}</p>
+                </header>
+
+                <ul className={styles.grid}>
+                    {ProjectsData.map((project) => (
+                        <li key={project.name}>
+                            {/* Toda la tarjeta enlaza al repositorio */}
+                            <a className={styles.card} href={project.repoUrl} target="_blank" rel="noreferrer noopener">
+                                <div className={styles.cardTop}>
+                                    <span className={styles.icon} aria-hidden="true">
+                                        <i className={`fa-solid ${project.icon}`} />
+                                    </span>
+                                    <span className={styles.type}>{t(`type_${project.type}`)}</span>
                                 </div>
-                            ))
-                        }
-                    </div>
-                </div>
+                                <h2 className={styles.name}>{project.name}</h2>
+                                <p className={styles.description}>{t(project.description)}</p>
+                                <ul className={styles.chips}>
+                                    {project.technologies.map((tech) => (
+                                        <li key={tech} className={styles.chip}>{tech}</li>
+                                    ))}
+                                </ul>
+                                <span className={styles.link}>
+                                    <i className="fa-brands fa-github" aria-hidden="true" /> {t('view_code')}
+                                    <i className={`fa-solid fa-arrow-right ${styles.arrow}`} aria-hidden="true" />
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </>
     )

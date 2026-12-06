@@ -7,6 +7,10 @@
   },
   "home": {
     "meet_your": "Conoce a tu próximo",
-    "one": "desarrollador"
+    "roles": [
+      "desarrollador",
+      "ingeniero backend",
+      "solucionador de problemas"
+    ]
   }
 }
