@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import styles from '../../styles/components/Header.module.css'
 import { useRouter } from 'next/router'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 const Navigator = () => {
     const { asPath } = useRouter()

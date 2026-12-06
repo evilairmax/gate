@@ -1,17 +1,13 @@
-FROM node:alpine AS builder
-
-RUN mkdir -p /usr/src/app
+FROM node:24
 
 WORKDIR /usr/src/app
 
-COPY package.json /usr/src/app
+COPY package.json yarn.lock ./
 
-COPY yarn.lock /usr/src/app
+# El build necesita TypeScript y los tipos, que son dependencias de desarrollo
+RUN yarn install --frozen-lockfile
 
-RUN yarn install --production
-RUN yarn add typescript @types/react @types/node
-
-COPY . /usr/src/app
+COPY . .
 
 RUN yarn build
 

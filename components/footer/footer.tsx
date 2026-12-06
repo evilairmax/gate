@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import styles from '../../styles/components/Footer.module.css'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useRouter } from 'next/router'
 
 const Footer = () => {
@@ -17,7 +17,7 @@ const Footer = () => {
             </div>
             <div className={styles.links}>
                 <a href="https://gitlab.com/7-7-7-7-7-7" target="_blank" rel="noreferrer noopener"><i className={`${styles.gitlab} fa-brands fa-gitlab`}></i></a>
-                <a href="https://github.com/7-7-7-7-7-7" target="_blank" rel="noreferrer noopener"><i className={`${styles.github} fa-brands fa-github`}></i></a>
+                <a href="https://github.com/evilairmax" target="_blank" rel="noreferrer noopener"><i className={`${styles.github} fa-brands fa-github`}></i></a>
                 <a href="https://www.linkedin.com/in/rodolfo-thiede/" target="_blank" rel="noreferrer noopener"><i className={`${styles.linkedIn} fa-brands fa-linkedin`}></i></a>
             </div>
         </footer>

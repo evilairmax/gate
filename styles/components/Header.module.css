@@ -9,12 +9,8 @@
 
 .logo, .logoMobile {
   flex-grow: .5;
-  background: #9CECFB;
-  background: -webkit-linear-gradient(to right, #0052D4, #65C7F7, #9CECFB);
-  background: linear-gradient(to right, #0052D4, #65C7F7, #9CECFB);
-  background-clip: border-box;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* Pantone Viva Magenta 18-1750 */
+  color: #BB2649;
   font-weight: 900;
   text-transform: uppercase;
   font-size: 18px;
@@ -65,7 +61,8 @@
 }
 
 .navBtn.home::before {
-  background-color: #ff0000;
+  /* Pantone Viva Magenta, el color de la portada */
+  background-color: #BB2649;
 }
 
 .navBtn.about::before {
@@ -89,7 +86,7 @@
 
 .navBtn.home:hover,
 .navBtn.home.active {
-  background-color: #ff0000;
+  background-color: #BB2649;
 }
 
 .navBtn.about:hover,

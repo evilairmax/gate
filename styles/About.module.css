@@ -1,245 +1,432 @@
-.aboutContainer {
-  padding: 0 10em;
-}
-.aboutBox {
-  display: grid;
-  grid-template-rows: repeat(2, 1fr);
-  font-family: monospace;
+/* Paleta verde: el mismo tono del subrayado de "Sobre mí" en el menú (#00ff00),
+   oscurecido para que el texto se lea bien sobre blanco */
+.page {
+  --accent: #1b8a3a;
+  --deep: #12632a;
+  --soft: #a6e3b2;
+  --blush: #e3f6e7;
+  --ink: #111111;
+  --muted: #5a5f5b;
+  --line: #e5ece6;
+
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 3em 2em 5em;
 }
 
-.aboutText {
-  text-align: justify;
-  display: flex;
-  justify-content: center;
+/* ---------- Presentación ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 4em;
   align-items: center;
 }
 
-.aboutText:first-letter {
-  font-size: 22px;
+.avatar {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 20px;
+}
+
+.avatar__photo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #E8D0BB url("../public/img/profile.jpeg") center / cover no-repeat;
+  box-shadow: 0 20px 44px -20px rgba(18, 99, 42, .45);
+}
+
+.avatar__orbit {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--soft);
+  animation: spin 18s linear infinite;
+}
+
+.avatar__orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--blush);
+}
+
+.eyebrow {
+  margin: 0 0 .5em;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 .45em;
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.title span {
+  color: var(--accent);
+}
+
+.bio {
+  margin: 0 0 .9em;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #2b2628;
+}
+
+.personal {
+  margin: 0 0 1.4em;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--deep);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Secciones ---------- */
+
+.section {
+  margin-top: 5em;
+}
+
+.sectionTitle {
+  margin: 0 0 1em;
+  font-size: 36px;
   font-weight: 900;
   letter-spacing: -1px;
 }
 
-.aboutText:nth-child(2) {
+.sectionTitle::after {
+  content: "";
   display: block;
-  width: 90%;
-  margin: 0 auto
+  width: 48px;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: var(--accent);
 }
 
-.photo {
-  width: 250px;
-  height: 250px;
-  border-radius: 999999px;
-  background-image: url("../public/img/profile.jpeg");
-  background-size: cover;
-  background-position: center top;
+/* ---------- Stack ---------- */
+
+.focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.6em;
 }
 
-.element {
-  float: left;
-  shape-outside: circle(50%);
-  width: 250px;
-  height: 250px;
-  margin-right: .5em;
-}
-
-.skillsBoxTitle {
-  font-weight: 900;
-  font-size: 32px;
-  height: 50px;
-  text-align: center;
-  margin: 2em 0 0 0;
-}
-
-.skillsBoxContainer {
-  display: grid;
-  grid-template-columns:  1fr 1fr;
-  row-gap: 1em;
-  padding-right: 2em;
-}
-
-.skillsCategory {
-  background-color: color(display-p3 0.61 0.994 1);
-  padding: 1em 2em;
-  margin-right: -2em;
-  border: 2px solid #fff;
-  border-radius: 99999px;
-}
-
-.skillsContainer {
-  display: grid;
-  grid-auto-flow: column;
-  text-align: center;
-  column-gap: 5px;
-}
-
-.skillsTitle {
-  font-weight: 600;
+.focusLabel {
+  margin-right: 6px;
+  color: var(--muted);
   font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  text-align: center;
 }
 
-.skill {
-  font-size: 13px;
-}
-
-.experienceBox {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  grid-gap: 1em;
-  grid-auto-rows: 1fr;
-}
-
-.experience {
-  border-radius: 32px;
-  padding: 32px 32px;
-  color: #ffffff;
-}
-
-.experience:first-child {
-  background-color: #0c2952;
-}
-
-.experience:nth-child(2) {
-  background-color: #4db6AC;
-}
-
-.experience:nth-child(3) {
-  background: #54aeee;
-}
-
-.experience:nth-child(4) {
-  background-color: #3e54d3;
-}
-
-.experience:nth-child(5) {
-  background-color: #35784d;
-}
-
-.experience:nth-child(6) {
-  background-color: #fc8d00;
-}
-
-.companyName {
-  font-size: 24px;
+.focusChip {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
   font-weight: 700;
 }
 
-.jobTitle {
-  font-style: italic;
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.48);
-  padding-bottom: .5em;
-  border-bottom: 2px solid rgba(15, 40, 12, 0.51);
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
 
-.experience:first-child .jobTitle {
-  border-bottom: 2px solid rgba(119, 119, 119, 0.51);
+.skillGroup {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
 }
 
-.jobDescription {
-  padding: 1em 0;
-  font-size: 15px;
-  text-align: justify;
-  min-height: 100px;
+.skillGroupTitle {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
-.jobPeriod {
-  background-color: #0f270c;
-  color: #ecfeef;
-  border-radius: 12px;
-  display: inline-block;
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #f2f5f2;
   font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 8px;
-  height: 40px;
-  padding: 9px 28px 0 28px;
-  text-decoration: none;
-  float: right;
+  font-weight: 500;
 }
 
-.experience:first-child .jobPeriod {
-  background-color: #ffffff;
-  color: #000000;
+.chipFocus {
+  background: var(--blush);
+  color: var(--deep);
+  font-weight: 700;
+}
+
+/* ---------- Experiencia (línea de tiempo) ---------- */
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Línea vertical que une los logos */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  bottom: 30px;
+  left: 29px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--soft) 30%, var(--line));
+}
+
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 22px;
+  padding-bottom: 2.4em;
+}
+
+.job:last-child {
+  padding-bottom: 0;
 }
 
 .jobLogo {
-  width: 50px;
-  height: 50px;
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background-color: #fff;
   background-repeat: no-repeat;
   background-position: center;
-  border-radius: 100%;
-  background-color: white;
-  background-size: 50%;
+  background-size: 55%;
+}
+
+.jobCurrent .jobLogo {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--blush);
+}
+
+.jobHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-top: 8px;
+}
+
+.company {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.period {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.jobCurrent .period {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--deep);
+}
+
+.position {
+  margin: 2px 0 8px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Cargos dentro de una misma empresa */
+.roles {
+  margin: 12px 0 0;
+  padding: 0 0 0 18px;
+  list-style: none;
+  border-left: 2px solid var(--blush);
+}
+
+.role {
   position: relative;
-  float: right;
-  margin: -25px 0 0 0;
+  padding-bottom: 1.2em;
 }
 
-.experience:first-child .jobLogo {
-  background-image: url('../public/img/sr.png');
-  background-size: 110%;
+.role:last-child {
+  padding-bottom: 0;
 }
 
-.experience:nth-child(2) .jobLogo {
-  background-image: url('../public/img/tcit.png');
+.role::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -25px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--soft);
+  box-shadow: 0 0 0 3px #fff;
 }
 
-.experience:nth-child(3) .jobLogo {
-  background-image: url('../public/img/rocket.png');
+.jobCurrent .role:first-child::before {
+  background: var(--accent);
 }
 
-.experience:nth-child(4) .jobLogo {
-  background-image: url('../public/img/forcast.png');
+.roleHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
 }
 
-.experience:nth-child(5) .jobLogo {
-  background-image: url('../public/img/beltes.png');
+.roleHead .position {
+  margin: 0 0 6px;
 }
 
-.experience:nth-child(6) .jobLogo {
-  background-image: url('../public/img/habtium.png');
+.rolePeriod {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-@media all and (max-width: 1200px) {
-  .skillsBoxContainer {
-    grid-template-columns: 1fr;
+.description {
+  margin: 0;
+  max-width: 720px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #3a3436;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
-  .experienceBox {
-    grid-template-columns: 1fr 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar__orbit {
+    animation: none;
   }
 }
 
-@media all and (max-width: 900px) {
-  .experienceBox {
-    grid-template-columns: 1fr;
-    padding: 0 1em;
+/* ---------- Responsive ---------- */
+
+@media all and (max-width: 970px) {
+  .skillGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media all and (max-width: 800px) {
-  .aboutContainer {
-    padding: 0 1em;
+  .page {
+    padding: 2em 1.25em 4em;
   }
-  .skillsBoxContainer {
-    padding: 0 3em 0 1em;
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2em;
+    justify-items: center;
+    text-align: center;
   }
-  .skillsCategory {
-    border-radius: 32px;
-    margin-bottom: -30px
+
+  .avatar {
+    width: 200px;
+    height: 200px;
   }
-  .skillsContainer {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-flow: row;
+
+  .title {
+    font-size: 42px;
   }
-  .aboutBox {
-    grid-template-rows: 1fr;
-    row-gap: 5em;
+
+  .bio {
+    font-size: 17px;
   }
-  .aboutText:first-child {
-    margin-top: 2em;
-    align-items: start;
+
+  .facts {
+    justify-content: center;
+  }
+
+  .section {
+    margin-top: 4em;
+  }
+
+  .sectionTitle {
+    font-size: 30px;
+  }
+}
+
+@media all and (max-width: 560px) {
+  .skillGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .job {
+    grid-template-columns: 50px 1fr;
+    gap: 14px;
+  }
+
+  .jobLogo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .timeline::before {
+    left: 24px;
   }
 }

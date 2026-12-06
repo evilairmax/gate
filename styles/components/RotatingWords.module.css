@@ -1,0 +1,52 @@
+/* Todas las capas ocupan la misma celda: el bloque toma el tamaño de la palabra más larga */
+.wrapper {
+  display: inline-grid;
+  max-width: 100%;
+  justify-items: center;
+  align-items: start;
+  vertical-align: top;
+}
+
+.ghost,
+.typed {
+  grid-area: 1 / 1;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.cursor {
+  display: inline-block;
+  width: .08em;
+  height: .82em;
+  margin-left: .06em;
+  vertical-align: -.06em;
+  border-radius: 2px;
+  background: #E8598E;
+  animation: blink 1s steps(1) infinite;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}

@@ -2,12 +2,15 @@
   "common": {
     "header": {
       "home": "Rodolfo Thiede: inicio",
-      "description": "Rodolfo Thiede B: desarrollador creativo en Santiago, Chile."
+      "description": "Rodolfo Thiede B: desarrollador full-stack en Santiago, Chile."
     }
   },
   "home": {
     "meet_your": "Conoce a tu próximo",
-    "one": "desarrollador",
-    "two": "creativo..."
+    "roles": [
+      "desarrollador",
+      "ingeniero backend",
+      "solucionador de problemas"
+    ]
   }
 }

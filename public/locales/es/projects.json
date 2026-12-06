@@ -1,12 +1,19 @@
 {
   "header": {
     "title": "Rodolfo Thiede B: proyectos",
-    "description": "Rodolfo Thiede B: desarrollador creativo en Santiago, Chile."
+    "description": "Rodolfo Thiede B: proyectos personales y experimentos."
   },
-  "shop_desc": "API REST que imita un CRUD de entidades de producto para ser utilizado como e-commerce.",
-  "car_desc": "Backend básico que imita una automotora con sus respectivas entidades.",
-  "blog_desc": "API REST que centraliza y permite administrar artículos de texto almacenados en una base de datos.",
-  "pokedex_desc": "Aplicación web que consume datos de una API que contiene toda la información de todos los Pokémon.",
-  "calculator_desc": "Calculadora que permite realizar operaciones básicas escrita en lenguaje puro.",
-  "cookie_desc": "Extensión compatible con los navegadores modernos que permite importar Cookies."
+  "eyebrow": "Proyectos",
+  "title": "Experimentos y código abierto",
+  "intro": "Proyectos propios donde pruebo nuevas herramientas, patrones e ideas. Todo el código está disponible en GitHub.",
+  "view_code": "Ver código",
+  "type_api": "API",
+  "type_web": "Aplicación web",
+  "type_extension": "Extensión de navegador",
+  "shop_desc": "API REST para un e-commerce, con un CRUD completo de productos.",
+  "car_desc": "Back-end que modela una automotora y sus entidades, hecho para practicar NestJS.",
+  "blog_desc": "API REST para administrar y centralizar artículos almacenados en una base de datos.",
+  "pokedex_desc": "Aplicación web que consume una API pública con la información de todos los Pokémon.",
+  "calculator_desc": "Calculadora de operaciones básicas, escrita en JavaScript puro sin librerías.",
+  "cookie_desc": "Extensión para navegadores modernos que permite importar cookies."
 }
