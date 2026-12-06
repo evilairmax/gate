@@ -77,15 +77,13 @@
   /* Pantone Viva Magenta, el color de la portada */
   --from: #BB2649;
   --to: #F9A8C4;
-  --solid: #BB2649;
-  --on: #fff;
+  --on: #5a0f22;
 }
 
 .navBtn.about {
   --from: #00e000;
   --to: #b6ff3b;
-  --solid: #1b8a3a;
-  --on: #fff;
+  --on: #0b3d19;
 }
 
 .navBtn.about::before {
@@ -95,8 +93,7 @@
 .navBtn.projects {
   --from: #8a2be2;
   --to: #e0a8ff;
-  --solid: #8a2be2;
-  --on: #fff;
+  --on: #3a0f66;
 }
 
 .navBtn.projects::before {
@@ -106,7 +103,6 @@
 .navBtn.contact {
   --from: #ffc400;
   --to: #ffe98a;
-  --solid: #FFD700;
   --on: #5C4100;
 }
 
@@ -120,8 +116,8 @@
   }
 }
 
-/* Sección activa: etiqueta sólida inclinada detrás de la palabra, como un sticker.
-   Al pasar el ratón por las demás se insinúa la misma etiqueta. */
+/* Sección activa: el subrayado animado crece hasta cubrir la palabra, como un
+   resaltador, y sigue moviéndose. Al pasar el ratón por las demás se insinúa lo mismo. */
 .navBtn {
   transition: color .3s ease;
 }
@@ -139,20 +135,17 @@
 
 .navBtn.active::before,
 .navBtn:hover::before {
-  top: -2%;
-  height: 104%;
-  left: 0;
-  right: 0;
-  border-radius: .4em;
-  transform: rotate(-4deg);
-  opacity: 1;
-  background: var(--solid);
-  box-shadow: 0 8px 16px -10px var(--solid);
-  animation: none;
+  top: 12%;
+  height: 76%;
+  left: .15em;
+  right: .15em;
+  border-radius: .45em;
+  transform: rotate(-2deg);
+  opacity: .85;
 }
 
 .navBtn:hover:not(.active)::before {
-  opacity: .85;
+  opacity: .6;
 }
 
 @media (prefers-reduced-motion: reduce) {
