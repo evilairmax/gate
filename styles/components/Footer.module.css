@@ -14,7 +14,11 @@
   color: #d53434;
 }
 
+/* Etiqueta compartida con el botón de tema (ThemeToggle.module.css): misma caja exacta */
 .language {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 18px;
   border: 1px #d53434 dashed;
   padding: .12em .5em;
   border-radius: 5px;
@@ -29,7 +33,7 @@
 .language:hover {
   background-color: #d53434;
   color: #ffffff;
-  border: none;
+  border-color: transparent;
 }
 
 .links {
