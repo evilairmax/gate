@@ -1,7 +1,7 @@
 import '../styles/globals.css'
 import styles from '../styles/common/Main.module.css'
 import type { AppProps } from 'next/app'
-import { appWithTranslation } from 'next-i18next'
+import { appWithTranslation } from 'next-i18next/pages'
 import Navigator from '../components/navigator/navigator'
 import Footer from '../components/footer/footer'
 import Script from 'next/script'

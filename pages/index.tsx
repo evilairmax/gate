@@ -3,8 +3,8 @@ import RotatingWords from '../components/rotating-words/rotating-words'
 import PageGlow from '../components/page-glow/page-glow'
 import styles from '../styles/Home.module.css'
 import { GetStaticProps } from 'next'
-import { useTranslation } from 'next-i18next'
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
+import { useTranslation } from 'next-i18next/pages'
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations'
 
 
 const Home = () => {

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import styles from '../../styles/components/Footer.module.css'
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 import { useRouter } from 'next/router'
 
 const Footer = () => {

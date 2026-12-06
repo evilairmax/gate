@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { GetStaticProps } from 'next'
 import { useRouter } from 'next/router'
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations'
-import { useTranslation } from 'next-i18next'
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations'
+import { useTranslation } from 'next-i18next/pages'
 import Header from '../components/header/header'
 import PageGlow from '../components/page-glow/page-glow'
 import styles from '../styles/Contact.module.css'
@@ -37,7 +37,7 @@ const Contact = () => {
     const { locale = 'es' } = useRouter()
     const time = useSantiagoTime(locale)
     const [copied, setCopied] = useState(false)
-    const copiedTimer = useRef<number>()
+    const copiedTimer = useRef<number | undefined>(undefined)
 
     useEffect(() => () => window.clearTimeout(copiedTimer.current), [])
 
