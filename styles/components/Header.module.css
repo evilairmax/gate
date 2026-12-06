@@ -1,5 +1,4 @@
 .header {
-  position: relative;
   width: 100%;
   height: 70px;
   display: flex;
@@ -24,14 +23,6 @@
 
 .nav, .navTwo {
   flex-grow: 2;
-}
-
-/* Botón de tema: fuera del flujo para no descentrar el nombre entre los dos menús */
-.theme {
-  position: absolute;
-  top: 50%;
-  right: 2em;
-  transform: translateY(-50%);
 }
 
 .navigator ul {
@@ -181,13 +172,6 @@
   .logoMobile {
     display: block;
     flex: 0 0 100%;
-  }
-
-  /* En móvil va a la derecha del nombre, en la primera fila */
-  .theme {
-    top: .55em;
-    right: .75em;
-    transform: none;
   }
 
   .nav,

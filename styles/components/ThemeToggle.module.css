@@ -1,8 +1,10 @@
+/* Botón compacto junto al cambio de idioma, en el pie de página */
 .toggle {
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  vertical-align: middle;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 1px solid rgba(17, 17, 17, .12);
   border-radius: 50%;
@@ -22,8 +24,8 @@
 }
 
 .toggle svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
 }
 
 /* En claro se ofrece la luna; en oscuro, el sol */
