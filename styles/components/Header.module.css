@@ -46,96 +46,185 @@
   color: inherit;
   z-index: 1;
   padding: 0.2em 0.7em;
+  white-space: nowrap;
 }
 
 .navBtn::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: .65em;
-  bottom: 0.55em;
-  transform: rotateZ(-7deg);
+  /* Una franja tipo marcador: algo más ancha que el texto, baja y apenas inclinada */
+  left: .45em;
+  right: .45em;
+  top: 58%;
+  height: .42em;
+  border-radius: .3em;
+  transform: rotate(-3deg);
   z-index: -1;
-  opacity: .3;
+  opacity: .55;
+  /* Subrayado con un gradiente que se desplaza en bucle, en los tonos de cada sección */
+  background: linear-gradient(90deg, var(--from), var(--to), var(--from)) 0 0 / 200% 100% repeat-x;
+  animation: underline-flow 3.2s linear infinite;
 }
 
-.navBtn.home::before {
+@keyframes underline-flow {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* Cada sección arranca en un punto distinto para que no se muevan al unísono */
+.navBtn.home {
   /* Pantone Viva Magenta, el color de la portada */
-  background-color: #BB2649;
+  --from: #BB2649;
+  --to: #F9A8C4;
+  --solid: #BB2649;
+  --on: #fff;
+}
+
+.navBtn.about {
+  --from: #00e000;
+  --to: #b6ff3b;
+  --solid: #1b8a3a;
+  --on: #fff;
 }
 
 .navBtn.about::before {
-  background-color: #00ff00ff;
+  animation-delay: -.8s;
+}
+
+.navBtn.projects {
+  --from: #8a2be2;
+  --to: #e0a8ff;
+  --solid: #8a2be2;
+  --on: #fff;
 }
 
 .navBtn.projects::before {
-  background-color: #8a2be2;
+  animation-delay: -1.6s;
+}
+
+.navBtn.contact {
+  --from: #ffc400;
+  --to: #ffe98a;
+  --solid: #FFD700;
+  --on: #5C4100;
 }
 
 .navBtn.contact::before {
-  background-color: #ffd700;
+  animation-delay: -2.4s;
 }
 
-.navBtn:hover,
-.navBtn.active {
-  border-radius: 9999px;
-  color: #ffffff;
-  opacity: .5;
+@media (prefers-reduced-motion: reduce) {
+  .navBtn::before {
+    animation: none;
+  }
 }
 
-.navBtn.home:hover,
-.navBtn.home.active {
-  background-color: #BB2649;
+/* Sección activa: etiqueta sólida inclinada detrás de la palabra, como un sticker.
+   Al pasar el ratón por las demás se insinúa la misma etiqueta. */
+.navBtn {
+  transition: color .3s ease;
 }
 
-.navBtn.about:hover,
-.navBtn.about.active{
-  background-color: #00ff00ff;
-  color: #000000;
+.navBtn::before {
+  transition: top .35s cubic-bezier(.2, .8, .2, 1), height .35s cubic-bezier(.2, .8, .2, 1),
+    left .35s cubic-bezier(.2, .8, .2, 1), right .35s cubic-bezier(.2, .8, .2, 1),
+    transform .35s cubic-bezier(.2, .8, .2, 1), opacity .35s ease;
 }
 
-.navBtn.projects:hover,
-.navBtn.projects.active {
-  background-color: #8a2be2;
+.navBtn.active,
+.navBtn:hover {
+  color: var(--on);
 }
 
-.navBtn.contact:hover,
-.navBtn.contact.active {
-  background-color: #ffd700;
-  color: #111111;
-  opacity: .8;
+.navBtn.active::before,
+.navBtn:hover::before {
+  top: -2%;
+  height: 104%;
+  left: 0;
+  right: 0;
+  border-radius: .4em;
+  transform: rotate(-4deg);
+  opacity: 1;
+  background: var(--solid);
+  box-shadow: 0 8px 16px -10px var(--solid);
+  animation: none;
 }
 
-
-.navBtn:hover::before,
-.navBtn.active::before {
-  background-color: transparent;
+.navBtn:hover:not(.active)::before {
+  opacity: .85;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .navBtn,
+  .navBtn::before {
+    transition: none;
+  }
+}
+
+/* Móvil: nombre arriba y las cuatro secciones en una fila compacta y centrada */
 @media all and (max-width: 970px) {
   .header {
-    flex-direction: row;
-    padding: 1em .5em;
-    align-items: center;
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .9em 6px;
+    padding: 1.1em .75em .5em;
   }
 
   .logo {
     display: none;
   }
-}
 
-@media all and (max-width: 970px) {
-  .header {
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    row-gap: 1em;
-  }
   .logoMobile {
     display: block;
-    grid-column-start: span 3;
+    flex: 0 0 100%;
   }
-  .nav {
-    grid-column-start: span 2;
+
+  .nav,
+  .navTwo {
+    flex: 0 0 auto;
+  }
+
+  .navigator ul {
+    gap: 6px;
+  }
+
+  .navigator ul li {
+    font-size: 15px;
+    padding: .45em .8em;
+  }
+
+  .navBtn::before {
+    left: .55em;
+    right: .55em;
+  }
+}
+
+@media all and (max-width: 480px) {
+  .logoMobile {
+    font-size: 17px;
+  }
+
+  .navigator ul li {
+    font-size: 14px;
+    padding: .5em .75em;
+  }
+}
+
+@media all and (max-width: 380px) {
+  .header {
+    column-gap: 4px;
+    padding-left: .4em;
+    padding-right: .4em;
+  }
+
+  .navigator ul {
+    gap: 4px;
+  }
+
+  .navigator ul li {
+    font-size: 13px;
+    padding: .5em .5em;
   }
 }

@@ -5,12 +5,16 @@ import { appWithTranslation } from 'next-i18next/pages'
 import Navigator from '../components/navigator/navigator'
 import Footer from '../components/footer/footer'
 import Script from 'next/script'
+import { Sora } from 'next/font/google'
+
+// Sora se descarga al compilar y se sirve desde el propio sitio
+const sora = Sora({ subsets: ['latin', 'latin-ext'], variable: '--font-sora', display: 'swap' })
 
 
 function MyApp({ Component, pageProps }: AppProps) {
     return (
         <>
-            <div className={styles.layout}>
+            <div className={`${sora.variable} ${styles.layout}`}>
                 <Navigator />
                 <main className={styles.main}>
                     <Component {...pageProps} />
