@@ -1,4 +1,11 @@
+/* Tonos magenta de la portada; en modo oscuro, más luminosos sobre el fondo vino */
 .intro {
+  --accent: #BB2649;
+  --orbit: #F9A8C4;
+  --dot: #C8336B;
+  --dot-ring: #FFD9E5;
+  --photo-shadow: rgba(142, 35, 80, .55);
+
   width: 100%;
   /* Alto mínimo (no fijo): si la foto y el título no caben, el bloque crece en vez de
      desbordarse hacia la cabecera. El padding superior deja sitio a la órbita (46px). */
@@ -24,7 +31,7 @@
   z-index: 1;
   border-radius: 50%;
   background: #E8D0BB url("../public/img/profile.jpeg") center / cover no-repeat;
-  box-shadow: 0 20px 44px -20px rgba(142, 35, 80, .55);
+  box-shadow: 0 20px 44px -20px var(--photo-shadow);
   transition: transform .4s cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -37,7 +44,7 @@
 
 .avatar__orbit {
   inset: -26px;
-  border: 1.5px dashed #F9A8C4;
+  border: 1.5px dashed var(--orbit);
   animation: avatar-spin 18s linear infinite;
 }
 
@@ -50,8 +57,8 @@
   height: 20px;
   margin-top: -10px;
   border-radius: 50%;
-  background: #C8336B;
-  box-shadow: 0 0 0 6px #FFD9E5;
+  background: var(--dot);
+  box-shadow: 0 0 0 6px var(--dot-ring);
 }
 
 /* Órbita exterior: invisible, solo lleva el punto pequeño en sentido contrario */
@@ -131,7 +138,7 @@
 
 .h1 .role {
   /* Pantone Viva Magenta 18-1750 */
-  color: #BB2649;
+  color: var(--accent);
   font-weight: 900;
 }
 
@@ -147,4 +154,12 @@
     line-height: 1.08;
     text-align: center;
   }
+}
+
+:global(:root[data-theme='dark']) .intro {
+  --accent: #ff6b95;
+  --orbit: #b04a72;
+  --dot: #ff6b95;
+  --dot-ring: rgba(255, 107, 149, .18);
+  --photo-shadow: rgba(0, 0, 0, .7);
 }

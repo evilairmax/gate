@@ -11,7 +11,7 @@ const Projects = () => {
     return (
         <>
             <Header title={t('header.title')} description={t('header.description')} />
-            <PageGlow color="#f1e6fd" />
+            <PageGlow section="projects" />
             <div className={styles.page}>
                 <header className={styles.intro}>
                     <p className={styles.eyebrow}>{t('eyebrow')}</p>

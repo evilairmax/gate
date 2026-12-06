@@ -18,7 +18,7 @@
   border: 1px #d53434 dashed;
   padding: .12em .5em;
   border-radius: 5px;
-  color: #111111;
+  color: var(--ink);
   letter-spacing: 0.01em;
   cursor: pointer;
   font-size: 13px;
@@ -45,12 +45,12 @@
 }
 
 .links .github {
-  color: #333;
+  color: var(--icon-github);
   margin-right: 10px;
 }
 
 .links .linkedIn {
-  color: #0e76a8;
+  color: var(--icon-linkedin);
 }
 
 @media all and (max-width: 700px) {

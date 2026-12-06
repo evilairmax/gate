@@ -8,6 +8,9 @@
   --ink: #111111;
   --muted: #5a5f5b;
   --line: #e5ece6;
+  --chip: #f2f5f2;
+  --surface: #fff;
+  --photo-shadow: rgba(18, 99, 42, .45);
 
   max-width: 1040px;
   margin: 0 auto;
@@ -35,7 +38,7 @@
   inset: 0;
   border-radius: 50%;
   background: #E8D0BB url("../public/img/profile.jpeg") center / cover no-repeat;
-  box-shadow: 0 20px 44px -20px rgba(18, 99, 42, .45);
+  box-shadow: 0 20px 44px -20px var(--photo-shadow);
 }
 
 .avatar__orbit {
@@ -84,7 +87,7 @@
   margin: 0 0 .9em;
   font-size: 18px;
   line-height: 1.65;
-  color: #2b2628;
+  color: var(--text-2);
 }
 
 .personal {
@@ -159,7 +162,7 @@
   padding: 9px 18px;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 15px;
   font-weight: 700;
 }
@@ -197,7 +200,7 @@
 .chip {
   padding: 5px 11px;
   border-radius: 8px;
-  background: #f2f5f2;
+  background: var(--chip);
   font-size: 14px;
   font-weight: 500;
 }
@@ -319,7 +322,7 @@
   height: 10px;
   border-radius: 50%;
   background: var(--soft);
-  box-shadow: 0 0 0 3px #fff;
+  box-shadow: 0 0 0 3px var(--surface);
 }
 
 .jobCurrent .role:first-child::before {
@@ -350,7 +353,7 @@
   max-width: 720px;
   font-size: 16px;
   line-height: 1.6;
-  color: #3a3436;
+  color: var(--text-3);
 }
 
 @keyframes spin {
@@ -429,4 +432,19 @@
   .timeline::before {
     left: 24px;
   }
+}
+
+/* ---------- Modo oscuro: verde luminoso sobre fondo bosque ---------- */
+
+:global(:root[data-theme='dark']) .page {
+  --accent: #4ade80;
+  --deep: #b9f5cc;
+  --soft: #23663a;
+  --blush: rgba(74, 222, 128, .14);
+  --ink: #f6f2ee;
+  --muted: #a39a9d;
+  --line: #1b3a25;
+  --chip: #13291b;
+  --surface: #07140c;
+  --photo-shadow: rgba(0, 0, 0, .7);
 }

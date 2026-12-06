@@ -7,6 +7,11 @@
   --blush: #fff7cc;
   --muted: #5f5b52;
   --line: #efeadb;
+  --surface: #fff;
+  --on-fill: #5c4100;
+  --fill-hover: #f5c800;
+  --shadow: rgba(92, 65, 0, .45);
+  --dot-ring: #d6f5e4;
 
   max-width: 1040px;
   margin: 0 auto;
@@ -50,7 +55,7 @@
   margin: 0;
   font-size: 18px;
   line-height: 1.65;
-  color: #2b2628;
+  color: var(--text-2);
 }
 
 /* ---------- Correo ---------- */
@@ -108,16 +113,16 @@
 
 .primary {
   background: var(--fill);
-  color: var(--deep);
+  color: var(--on-fill);
 }
 
 .primary:hover {
-  background: #f5c800;
+  background: var(--fill-hover);
 }
 
 .ghost {
   border: 1.5px solid var(--soft);
-  background: #fff;
+  background: var(--surface);
   color: var(--deep);
 }
 
@@ -154,14 +159,14 @@
   padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: #fff;
+  background: var(--surface);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
 .channel:hover {
   transform: translateY(-3px);
   border-color: var(--fill);
-  box-shadow: 0 16px 30px -22px rgba(92, 65, 0, .45);
+  box-shadow: 0 16px 30px -22px var(--shadow);
 }
 
 .channelIcon {
@@ -209,7 +214,7 @@
   height: 8px;
   border-radius: 50%;
   background: #2bb673;
-  box-shadow: 0 0 0 3px #d6f5e4;
+  box-shadow: 0 0 0 3px var(--dot-ring);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -268,4 +273,21 @@
   .time {
     justify-content: center;
   }
+}
+
+/* ---------- Modo oscuro: amarillo luminoso sobre fondo ámbar quemado ---------- */
+
+:global(:root[data-theme='dark']) .page {
+  --fill: #ffd23f;
+  --text: #ffd23f;
+  --deep: #ffe9a3;
+  --soft: #6b5714;
+  --blush: rgba(255, 210, 63, .1);
+  --muted: #a39a9d;
+  --line: #3a3016;
+  --surface: #1f190a;
+  --on-fill: #2a1f00;
+  --fill-hover: #ffdd66;
+  --shadow: rgba(0, 0, 0, .7);
+  --dot-ring: rgba(43, 182, 115, .25);
 }
