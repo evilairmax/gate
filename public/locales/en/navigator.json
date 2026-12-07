@@ -3,5 +3,7 @@
   "about": "About",
   "projects": "Projects",
   "contact": "Contact",
-  "theme": "Switch between light and dark mode"
+  "theme": "Switch between light and dark mode",
+  "theme_light": "light",
+  "theme_dark": "dark"
 }

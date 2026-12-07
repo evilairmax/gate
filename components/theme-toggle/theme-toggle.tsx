@@ -1,15 +1,19 @@
 import styles from '../../styles/components/ThemeToggle.module.css'
 
 type Props = {
+    /** Descripción del botón para lectores de pantalla */
     label: string
+    /** Nombre del modo claro y del oscuro, tal como se muestran en el botón */
+    light: string
+    dark: string
 }
 
 /*
- * Alterna entre modo claro y oscuro y guarda la elección. El tema vive en el
- * atributo data-theme de <html> (lo fija pages/_document.tsx antes de pintar),
- * así que el icono se elige por CSS y el servidor no necesita saber el tema.
+ * Alterna entre modo claro y oscuro y guarda la elección. Igual que el botón de
+ * idioma, muestra el modo actual. El tema vive en el atributo data-theme de <html>
+ * (lo fija pages/_document.tsx antes de pintar), así que el texto se elige por CSS.
  */
-const ThemeToggle = ({ label }: Props) => {
+const ThemeToggle = ({ label, light, dark }: Props) => {
     const toggle = () => {
         const root = document.documentElement
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
@@ -23,13 +27,8 @@ const ThemeToggle = ({ label }: Props) => {
 
     return (
         <button type="button" className={styles.toggle} onClick={toggle} aria-label={label} title={label}>
-            <svg className={styles.moon} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5Z" />
-            </svg>
-            <svg className={styles.sun} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4.2" fill="currentColor" />
-                <path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
-            </svg>
+            <span className={styles.light}><i className="fa-solid fa-sun" aria-hidden="true"></i> {light}</span>
+            <span className={styles.dark}><i className="fa-solid fa-moon" aria-hidden="true"></i> {dark}</span>
         </button>
     )
 }

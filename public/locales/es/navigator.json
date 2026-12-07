@@ -3,5 +3,7 @@
   "about": "Sobre mí",
   "projects": "Proyectos",
   "contact": "Contacto",
-  "theme": "Cambiar entre modo claro y oscuro"
+  "theme": "Cambiar entre modo claro y oscuro",
+  "theme_light": "claro",
+  "theme_dark": "oscuro"
 }

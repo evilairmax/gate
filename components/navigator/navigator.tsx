@@ -2,7 +2,6 @@ import Link from 'next/link'
 import styles from '../../styles/components/Header.module.css'
 import { useRouter } from 'next/router'
 import { useTranslation } from 'next-i18next/pages'
-import ThemeToggle from '../theme-toggle/theme-toggle'
 
 const Navigator = () => {
     const { asPath } = useRouter()
@@ -26,9 +25,6 @@ const Navigator = () => {
                         <li className={`${styles.navBtn} ${styles.contact} ${asPath == '/contact' ? styles.active : ''}`}><Link href="/contact">{t('contact')}</Link></li>
                     </ul>
                 </nav>
-            </div>
-            <div className={styles.theme}>
-                <ThemeToggle label={t('theme')} />
             </div>
         </header>
     )
